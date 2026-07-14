@@ -1,0 +1,16 @@
+{
+  "name": "pruebas-apis-nvidia",
+  "version": "1.0.0",
+  "description": "Cliente interactivo para probar la API de NVIDIA NIM",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-api.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

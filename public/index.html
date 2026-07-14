@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NVIDIA NIM Client - Playground</title>
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path fill=%22%2376B900%22 d=%22M90,50c0,22-18,40-40,40S10,72,10,50S28,10,50,10S90,28,90,50z%22/><path fill=%22%23000000%22 d=%22M78,50c0,15-12,28-28,28S22,65,22,50s12-28,28-28S78,35,78,50z%22/><path fill=%22%2376B900%22 d=%22M66,50c0,9-7,16-16,16S34,59,34,50s7-16,16-16S66,41,66,50z%22/></svg>">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Marked para Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Prism para resaltado de código -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Panel Lateral de Configuración -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg viewBox="0 0 100 100" class="nvidia-logo-svg">
+            <path fill="#76B900" d="M90.8,49.2c0,23.3-18.1,42.2-40.8,42.2c-15.6,0-29.2-8.9-36.2-22.1c2-0.2,4.1-0.5,6-1c4.5,13.6,17.2,23.4,32.2,23.4c19,0,34.4-15.8,34.4-35.3c0-19.5-15.4-35.3-34.4-35.3C35.3,21.1,21,32.5,18,48.1c-1.9-0.5-3.9-0.8-6-1C15.9,26.4,31,10.6,49.9,10.6C72.6,10.6,90.8,29.5,90.8,49.2z"/>
+            <path fill="#76B900" d="M78.6,49.2c0,16.5-12.8,29.9-28.7,29.9c-10.2,0-19.2-5.5-24.1-13.8c1.6-0.3,3.3-0.7,4.8-1.2c3.2,8.6,11.5,14.7,21.2,14.7c12.7,0,23-10.7,23-23.9c0-13.2-10.3-23.9-23-23.9c-10.8,0-19.9,7.6-22.3,17.9c-1.6-0.5-3.2-0.8-4.8-1.2C31.5,29.8,40.8,25,49.9,25C65.8,25,78.6,35.8,78.6,49.2z"/>
+            <path fill="#76B900" d="M66.4,49.2c0,9.9-7.7,17.9-17.2,17.9c-5.4,0-10.2-2.6-13.2-6.7c1.3-0.3,2.6-0.8,3.9-1.4c1.8,4.1,6,6.9,10.9,6.9c6.9,0,12.5-6,12.5-13.4c0-7.4-5.6-13.4-12.5-13.4c-6.1,0-11,4.6-12.2,10.8c-1.3-0.5-2.6-0.9-3.9-1.4c2.2-7.8,9.2-13.7,17.7-13.7C58.7,32.2,66.4,39.8,66.4,49.2z"/>
+            <path fill="#ffffff" d="M33.4,49.2c0,1.9,1.5,3.4,3.4,3.4c1.9,0,3.4-1.5,3.4-3.4c0-1.9-1.5-3.4-3.4-3.4C34.9,45.8,33.4,47.3,33.4,49.2z"/>
+          </svg>
+          <div class="logo-text">
+            <span class="brand">NVIDIA NIM</span>
+            <span class="subtitle">Playground</span>
+          </div>
+        </div>
+        <button class="close-sidebar-btn" id="close-sidebar-btn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- Estado del Servidor -->
+        <div class="config-group">
+          <label>Estado del Servicio</label>
+          <div class="status-indicator">
+            <span class="status-dot loading" id="status-dot"></span>
+            <span class="status-text" id="status-text">Comprobando conexión...</span>
+          </div>
+        </div>
+
+        <!-- Selector y buscador de modelos -->
+        <div class="config-group">
+          <div class="label-with-tooltip">
+            <label for="model-search">Modelo</label>
+            <span class="tooltip-icon" title="Colección de modelos en el catálogo de NVIDIA"><i class="fa-regular fa-circle-question"></i></span>
+          </div>
+          <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="model-search" placeholder="Buscar modelo (ej. llama, gemma)...">
+          </div>
+          <div class="select-container">
+            <select id="model-select">
+              <!-- Se llenará dinámicamente -->
+              <option value="">Cargando modelos...</option>
+            </select>
+          </div>
+          <span class="model-count-badge" id="model-count">0 modelos disponibles</span>
+        </div>
+
+        <!-- System Prompt -->
+        <div class="config-group">
+          <label for="system-prompt">Prompt del Sistema</label>
+          <textarea id="system-prompt" placeholder="Eres un asistente de IA útil, preciso y veloz. Responde siempre en español.">Eres un asistente de IA experto y útil. Respondes siempre de manera precisa, completa y formateada adecuadamente.</textarea>
+        </div>
+
+        <!-- Parámetros de Generación -->
+        <div class="config-group">
+          <div class="slider-header">
+            <label for="temperature">Temperatura</label>
+            <span class="slider-value" id="temperature-val">0.7</span>
+          </div>
+          <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+          <span class="help-text">Valores altos aumentan la creatividad, valores bajos la precisión.</span>
+        </div>
+
+        <div class="config-group">
+          <div class="slider-header">
+            <label for="max-tokens">Tokens Máximos</label>
+            <span class="slider-value" id="max-tokens-val">1024</span>
+          </div>
+          <input type="range" id="max-tokens" min="64" max="4096" step="64" value="1024">
+          <span class="help-text">Longitud máxima de la respuesta generada.</span>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="sidebar-actions">
+          <button class="btn btn-secondary btn-block" id="clear-chat-btn">
+            <i class="fa-solid fa-trash-can"></i> Limpiar Historial
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="version">API NIM v1.0.0</span>
+        <span class="credits"><i class="fa-solid fa-code"></i> Powered by NVIDIA</span>
+      </div>
+    </aside>
+
+    <!-- Área Principal de Chat -->
+    <main class="chat-area">
+      <!-- Encabezado de Chat -->
+      <header class="chat-header">
+        <button class="open-sidebar-btn" id="open-sidebar-btn">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+        <div class="active-model-info">
+          <div class="model-meta">
+            <span class="label">Modelo Activo</span>
+            <h2 id="active-model-name">Selecciona un modelo...</h2>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn-icon" id="info-btn" title="Información del API Key">
+            <i class="fa-solid fa-key"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Contenedor de Conversación -->
+      <div class="chat-messages" id="chat-messages">
+        <!-- Mensaje de bienvenida -->
+        <div class="message system-welcome">
+          <div class="welcome-box">
+            <div class="welcome-icon">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3>¡Bienvenido a NVIDIA NIM Client!</h3>
+            <p>Tu clave de API se ha cargado correctamente y está lista para ser usada. Selecciona un modelo de la barra lateral y comienza a chatear.</p>
+            <div class="popular-prompts">
+              <h4>¿Por dónde empezar? Prueba estas ideas:</h4>
+              <div class="prompt-suggestions">
+                <button class="suggestion-chip">Explícame cómo funciona la arquitectura Transformer</button>
+                <button class="suggestion-chip">Escribe un script en Python para ordenar una lista usando QuickSort</button>
+                <button class="suggestion-chip">Diseña un menú semanal saludable y equilibrado</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Input del Chat -->
+      <footer class="chat-footer">
+        <form class="chat-input-form" id="chat-form">
+          <div class="input-wrapper">
+            <textarea id="chat-input" placeholder="Escribe tu mensaje aquí..." rows="1" autofocus></textarea>
+            <div class="input-actions">
+              <button type="submit" class="btn-send" id="btn-send" title="Enviar mensaje">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+        <div class="footer-help">
+          <span>Mantén pulsado Shift + Enter para un salto de línea. Las respuestas se transmiten mediante streaming.</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal de Info de API Key -->
+  <div class="modal" id="info-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-key text-nvidia"></i> Información de API</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-row">
+          <span class="info-label">API Endpoint:</span>
+          <span class="info-value code">https://integrate.api.nvidia.com/v1</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Clave API:</span>
+          <span class="info-value code" id="masked-key">Cargada y Encriptada en Backend</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Estado actual:</span>
+          <span class="info-value text-nvidia" id="modal-status-text">Conexión Verificada</span>
+        </div>
+        <div class="warning-box">
+          <i class="fa-solid fa-shield-halved"></i>
+          <p>Tu clave está a salvo en el servidor local. Ninguna petición directa de tu navegador expone tus claves al exterior.</p>
+    </div>
+  </div>
+
+  <!-- Lógica de la aplicación -->
+  <script src="app.js"></script>
+</body>
+</html>
